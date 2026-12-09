@@ -20,11 +20,6 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-            -webkit-touch-callout: none;
         }
 
         body {
@@ -63,15 +58,6 @@
             inset: 0;
             z-index: -1;
             background: radial-gradient(circle at center, rgba(15, 6, 8, 0.55) 0%, rgba(9, 9, 11, 0.85) 100%);
-            pointer-events: none;
-        }
-
-        /* Щит поверх всего экрана от перетаскивания/сохранения */
-        .global-shield {
-            position: fixed;
-            inset: 0;
-            z-index: 5;
-            background: transparent;
             pointer-events: none;
         }
 
@@ -201,11 +187,10 @@
         }
     </style>
 </head>
-<body oncontextmenu="return false;">
 
     <!-- Фоновый арт-обои -->
   <div class="wallpaper-layer">
-    <img src="https://files.catbox.moe/x0shnh.jpg" alt="" class="protected-wallpaper" draggable="false">
+    <img src="https://i.imgur.com/9Exu7YT.jpeg" alt="" class="protected-wallpaper" draggable="false">
     </div>
     <div class="wallpaper-overlay"></div>
     <div class="global-shield"></div>
@@ -244,8 +229,6 @@
         </div>
     </div>
 
-    <div id="toast">Сохранение картинок отключено!</div>
-
     <script>
         const canvas = document.querySelector('canvas.protected-wallpaper');
         const ctx = canvas.getContext('2d');
@@ -272,18 +255,6 @@
         function showToast() {
             toast.style.opacity = '1';
             setTimeout(() => { toast.style.opacity = '0'; }, 2000);
-        }
-
-        document.addEventListener('contextmenu', e => {
-            e.preventDefault();
-            showToast();
-        });
-
-        document.addEventListener('keydown', e => {
-            if ((e.ctrlKey  e.metaKey) && (e.key === 's'  e.key === 'S'  e.key === 'u'  e.key === 'U')) {
-                e.preventDefault();
-                showToast();
-            }
         });
 
         function copyDiscord() {
