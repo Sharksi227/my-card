@@ -49,11 +49,12 @@
             pointer-events: none;
         }
 
-        canvas.protected-wallpaper {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+        img.protected-wallpaper {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
         }
 
         /* Темно-красная вуаль поверх обоев для читаемости */
@@ -203,8 +204,8 @@
 <body oncontextmenu="return false;">
 
     <!-- Фоновый арт-обои -->
-    <div class="wallpaper-layer">
-        <canvas class="protected-wallpaper" data-src="https://files.catbox.moe/x0shnh.jpg"></canvas>
+  <div class="wallpaper-layer">
+    <img src="https://files.catbox.moe/x0shnh.jpg" alt="" class="protected-wallpaper" draggable="false">
     </div>
     <div class="wallpaper-overlay"></div>
     <div class="global-shield"></div>
